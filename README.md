@@ -15,7 +15,7 @@ A responsive NFT preview card component, where users can:
 
 ### Links
 
-<!-- Add live link -->
+- https://biruchenko.github.io/nft-preview-card/
 
 ### Built with
 
