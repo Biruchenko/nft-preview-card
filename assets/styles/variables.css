@@ -1,0 +1,13 @@
+:root {
+  /* === Neutral === */
+  --color-white: #fff;
+  --color-black: #000;
+  --color-blue-950: #0d192c;
+  --color-blue-900: #15263f;
+  --color-blue-800: #2e405a;
+  --color-blue-500: #8bacd9;
+  --color-cyan-400: #00fff8;
+  --color-cyan-400-transparent: rgba(0, 255, 248, 0.503);
+  /* === Typography === */
+  --font-main: "Outfit", sans-serif;
+}

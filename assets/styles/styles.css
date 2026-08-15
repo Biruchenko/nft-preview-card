@@ -1,0 +1,209 @@
+@import url(reset.css);
+@import url(variables.css);
+@import url(common.css);
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap");
+body {
+  font-family: var(--font-main);
+  font-size: 1.125rem;
+  line-height: 1.45;
+  color: var(--color-blue-500);
+  background-color: var(--color-blue-950);
+}
+
+.sr-only {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  padding: 0;
+  margin: -0.0625rem;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.wrapper {
+  min-height: 100vh;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+
+.wrapper > main {
+  -webkit-box-flex: 1;
+      -ms-flex: 1 1 auto;
+          flex: 1 1 auto;
+}
+
+main {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+}
+
+/* === Card component === */
+.card {
+  padding-block: 2.1875rem;
+}
+.card__container {
+  --pad: 0.9375rem;
+  padding-inline: var(--pad);
+  max-width: calc(21.875rem + 2 * var(--pad));
+  margin: 0 auto;
+}
+.card__wrapper {
+  padding: 1.5rem;
+  background-color: var(--color-blue-900);
+  border-radius: 1.5rem;
+}
+.card__wrapper, .card__body, .card__content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  row-gap: 1.5rem;
+}
+.card__image {
+  overflow: hidden;
+  border-radius: 0.5rem;
+  position: relative;
+}
+.card__image::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-cyan-400);
+  background-image: url("../images/icon-view.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  -webkit-transition: background-color 0.6s, -webkit-transform 0.6s;
+  transition: background-color 0.6s, -webkit-transform 0.6s;
+  transition: background-color 0.6s, transform 0.6s;
+  transition: background-color 0.6s, transform 0.6s, -webkit-transform 0.6s;
+  -webkit-transform: translateY(100%);
+      -ms-transform: translateY(100%);
+          transform: translateY(100%);
+}
+.card__image img {
+  width: 110%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.card__image:is(:hover, :focus-visible)::before {
+  background-color: var(--color-cyan-400-transparent);
+  -webkit-transform: translateY(0);
+      -ms-transform: translateY(0);
+          transform: translateY(0);
+}
+.card__title {
+  font-weight: 600;
+  font-size: 1.375rem;
+  color: var(--color-white);
+}
+.card__title-link {
+  -webkit-transition: color 0.4s;
+  transition: color 0.4s;
+}
+.card__title-link:is(:hover, :focus-visible) {
+  color: var(--color-cyan-400);
+}
+.card__description {
+  font-weight: 300;
+}
+.card__description p:not(:last-child) {
+  margin-bottom: 0.3125rem;
+}
+.card__info {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  gap: 0.9375rem;
+  font-size: 1rem;
+}
+.card__info-price, .card__info-time {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-column-gap: 0.5rem;
+     -moz-column-gap: 0.5rem;
+          column-gap: 0.5rem;
+}
+.card__info-price {
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-cyan-400);
+}
+.card__info-price-icon, .card__info-time-icon {
+  -webkit-box-flex: 0;
+      -ms-flex: 0 0 0.8125rem;
+          flex: 0 0 0.8125rem;
+  line-height: 1;
+}
+.card__info-price-text, .card__info-time-text {
+  -webkit-box-flex: 1;
+      -ms-flex: 1 1 auto;
+          flex: 1 1 auto;
+}
+.creator__avatar {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 1rem;
+}
+.creator__image {
+  -webkit-box-flex: 0;
+      -ms-flex: 0 0 2.0625rem;
+          flex: 0 0 2.0625rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 0.0625rem solid var(--color-white);
+}
+.creator__image img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.creator__text span {
+  color: var(--color-white);
+}
+
+/* === Attribution === */
+.attribution {
+  padding: 0.5rem;
+  font-size: 0.6875rem;
+  text-align: center;
+}
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
